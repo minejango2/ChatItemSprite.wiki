@@ -50,10 +50,11 @@ For custom items, you need to define the sprite for each custom item.
 
 ---
 
-## Sprite and Other Configuration
+## Sprite and Configuration
 
-See the Configuration Guide for all available settings.
+Your Item not displaying in chat? See Guides for all detailed informations.
 
+➡️ [[Atlas & Sprite Guide]]
 ➡️ [[Configuration Guide]]
 
 ---
