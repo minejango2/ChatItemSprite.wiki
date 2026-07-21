@@ -1,0 +1,1 @@
+This wiki describes ChatItemSprite usage
