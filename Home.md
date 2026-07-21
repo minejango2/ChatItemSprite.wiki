@@ -2,8 +2,6 @@
 
 ChatItemSprite displays the correct item sprite in Minecraft chat, including support for custom item plugins such as ItemsAdder, Oraxen, Nexo, and CraftEngine.
 
----
-
 ## Features
 
 - Display vanilla item in chat **with sprites**!
@@ -17,15 +15,22 @@ ChatItemSprite displays the correct item sprite in Minecraft chat, including sup
 - Lightweight and dependency-free
 - Easy-to-modify chat format with LuckPerms
 
----
-
 ## Requirements
 
 - **Paper**
 - Minecraft 26.2
 - Java 25
 
----
+### Recommended
+
+- LuckPerms: for chat format (not item, whole line)
+
+### Supported Plugin (Custom Item Plugins)
+
+- ItemsAdder
+- Oraxen
+- Nexo _(Not Tested)_
+- CraftEngine
 
 ## Installation
 
