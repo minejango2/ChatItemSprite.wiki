@@ -1,30 +1,34 @@
 ## Configuration List Table
 ### Main
-| Config | information | note | type |
-| ------ | ----------- | ---- | ---- |
-| `enabled` | Enable or disable the entire plugin feature | - | boolean |
-| `luckperms-formatting` | Chat format with LuckPerms prefix. | LuckPerms prefix with [legacy formatting code](https://minecraft.wiki/w/Formatting_codes) still works like LuckPerms, but this plugin will never support legacy formatting code in messages. | string |
-| `replace-all` | Replace all [item] tags | if false, only the first [item] text will be replaced | boolean |
-| `define-vanilla-sprites` | Vanilla item sprite definitions | use this for unsupported items like shield, banner. detail described in Format section | list(string) |
-| `define-custom-item-sprites` | Custom item sprite definitions | use this for custom items. detail described in Format section | list(string) |
+| Config | information | note | type | default |
+| ------ | ----------- | ---- | ---- | ------- |
+| `enabled` | Toggles the entire plugin feature | - | boolean | `true` |
+| `luckperms-formatting` | Toggles LuckPerms chat. | - | boolean | `false` |
+| `chat-format` | Chat format with LuckPerms prefix. | LuckPerms prefix with [legacy formatting code](https://minecraft.wiki/w/Formatting_codes) still works like LuckPerms, but this plugin will never support legacy formatting code in messages. | string | `false` |
+| `replace-all` | Replace all "[item]" tags in chat | if false, only the first "[item]" text will be replaced | boolean | `"{prefix} {player}: {message}"` |
+| `amount-tag-format` | <cis_amount_tag> format | refer the `text-format` below | string | " x<cis_amount_number>" |
+| `define-vanilla-sprites` | Vanilla item sprite definitions | use this for unsupported items like shield, banner. detail described in [[Atlas & Sprite Guide]] | list(string) | _only examples are written_ |
+| `define-custom-item-sprites` | Custom item sprite definitions | use this for custom items. detail described in [[Atlas & Sprite Guide]] | list(string) | _only examples are written_ |
 ---
 ### `item`
-| Config | information | note | type |
-| ------ | ----------- | ---- | ---- |
-| `display-mode` | Item display format | detail described in Format section | string (`both`, `sprite-only`, `text-only`) |
-| `unsupported-vanilla-item-fallback` | Format for unsupported vanilla items | player head, shield etc. | string (`text`, `none`) |
-| `unsupported-custom-item-fallback` | Format for unsupported/texture-missing custom items | detail described in Format section | string (`raw`, `text`, `none`)
-| `show-hover-info` | Show hover tooltip with full item info | - | boolean |
+| Config | information | note | type | default |
+| ------ | ----------- | ---- | ---- | ------- |
+| `display-mode` | Item display format | detail described in Format section | string (`both`, `sprite-only`, `text-only`) | `"both"` |
+| `unsupported-vanilla-item-fallback` | Format for unsupported vanilla items | player head, shield etc. detail described in Format section | string (`text`, `none`) | `"text"` |
+| `unsupported-custom-item-fallback` | Format for unsupported/texture-missing custom items | detail described in Format section | string (`raw`, `text`, `none`) | `"text"` |
+| `show-hover-info` | Show hover tooltip with full item info | - | boolean | `true` |
 ---
 ### `text-format`
 _information: Display format of item in chat. Normally, they follow config-item's `display-mode`._
+_currently_
 | Display Mode | default message | note |
 | ------------ | --------------- | ---- |
-| `"both"` | `<gray>[<reset><cis_sprite> <cis_name> x<cis_amount><gray>]` | - |
+| `"both"` | `<gray>[<reset><cis_sprite> <cis_name><cis_amount_tag><gray>]` | - |
 | `"sprite-only"` | `<gray>[<reset><cis_sprite><gray>]` | - |
-| `"text-only"` | `<gray>[<reset><cis_name> x<cis_amount><gray>]` | - |
+| `"text-only"` | `<gray>[<reset><cis_name><cis_amount_tag><gray>]` | - |
 | `"fallback-none"` | `<gray>[<reset>?<gray>]` | when item fallback happens with fallback `none` mode |
 | `empty-hand-format` | `<gray>[<reset>Empty Hand<gray>]` | when player is holding nothing |
+
 ---
 
 ## Format
@@ -34,5 +38,12 @@ For default, `display-mode` is `"both"`. For this case, item on chat displays `"
 * `"text"`: display item as `"text-only"`.
 * `"none"`: display `fallback-none` (still hovered with `show-hover-info`)
 
+### Custom tags for `text-format` and `amount-tag-format`
+* `<cis_sprite>` - print sprite as MiniMessage <sprite> (works properly in "both", "sprite-only")
+* `<cis_name>` - print localized item name (works properly in "both", "text-only")
+* `<cis_amount_tag>` - print amount-tag-format (works properly in "both", "sprite-only", "text-only")
+* `<cis_amount_number>` - print item's amount, ONLY in `amount-tag-format` (`<cis_amount_tag>`)
+* _[DEPRECATED] `<cis_amount>` - print item's amount. (`hide-amount-when-one` WON'T WORK. works properly in "both", "sprite-only", "text-only")_
+
 ### Sprite Definitions
-wip
+see [[Atlas & Sprite Guide]].
