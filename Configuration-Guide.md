@@ -13,9 +13,9 @@
 ### `item`
 | Config | information | note | type | default |
 | ------ | ----------- | ---- | ---- | ------- |
-| `display-mode` | Item display format | detail described in Format section | string (`both`, `sprite-only`, `text-only`) | `"both"` |
-| `unsupported-vanilla-item-fallback` | Format for unsupported vanilla items | player head, shield etc. detail described in Format section | string (`text`, `none`) | `"text"` |
-| `unsupported-custom-item-fallback` | Format for unsupported/texture-missing custom items | detail described in Format section | string (`raw`, `text`, `none`) | `"text"` |
+| `display-mode` | Item display format | detail described in Modes section | string (`both`, `sprite-only`, `text-only`) | `"both"` |
+| `unsupported-vanilla-item-fallback` | Format for unsupported vanilla items | player head, shield etc. detail described in Modes section | string (`text`, `none`) | `"text"` |
+| `unsupported-custom-item-fallback` | Format for unsupported/texture-missing custom items | detail described in Modes section | string (`raw`, `text`, `none`) | `"text"` |
 | `show-hover-info` | Show hover tooltip with full item info | - | boolean | `true` |
 ---
 ### `text-format`
@@ -31,7 +31,7 @@ _currently_
 
 ---
 
-## Format
+## Modes
 ### `display-mode`
 For default, `display-mode` is `"both"`. For this case, item on chat displays `"both"` text format. But if `<cis_sprite>` is null, `display-mode` is ignored and follow `unsupported-vanilla-item-fallback` or `unsupported-custom-item-fallback`. Fallback has 3 methods:
 * `"raw"`: _**(only in custom item fallback)**_ Displayed raw material's sprite by `"sprite-only"` format
