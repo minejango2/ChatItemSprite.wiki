@@ -20,7 +20,7 @@ ChatItemSprite displays the correct item sprite in Minecraft chat, including sup
 
 ### Supported Plugin (Custom Item Plugins)
 _(you need to add your sprite manually for custom items)_
-- ItemsAdder _(Have an automatic sprite fallback, still recommend to add sprite manually by config)_
+- ItemsAdder _(Have an automatic sprite fallback, still recommend to define sprite manually by config)_
 - Oraxen
 - Nexo _(Not Tested)_
 - CraftEngine
