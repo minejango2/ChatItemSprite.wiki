@@ -23,7 +23,7 @@ _information: Display format of item in chat. Normally, they follow config-item'
 | `"both"` | `<gray>[<reset><cis_sprite> <cis_name> x<cis_amount><gray>]` | - |
 | `"sprite-only"` | `<gray>[<reset><cis_sprite><gray>]` | - |
 | `"text-only"` | `<gray>[<reset><cis_name> x<cis_amount><gray>]` | - |
-| `"fallback-none"` | `<gray>[<reset>?<gray>]` | 
+| `"fallback-none"` | `<gray>[<reset>?<gray>]` | when item fallback happens with fallback `none` mode |
 | `empty-hand-format` | `<gray>[<reset>Empty Hand<gray>]` | when player is holding nothing |
 ---
 
