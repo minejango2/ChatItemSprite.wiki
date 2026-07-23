@@ -36,15 +36,18 @@ _note: you can use `/cis` for alias_
 |---------|-------------|
 | `/chatitemsprite help` | Print help messages |
 | `/chatitemsprite reload` | Reload the configuration |
+| `/chatitemsprite version` | see the version of ChatItemSprite plugin |
 
 ## Permissions
 | Permission | Default | Description |
 |------------|---------|-------------|
 | `chatitemsprite.use` | OP | permission for using `[item]` in chat. if you don't have this permission, `[item]` won't be converted to item |
-| `chatitemsprite.reload` | OP | Reload the plugin |
+| `chatitemsprite.commnad` | OP | base permission of `/chatitemsprite` and ChatItemSprite commands. subcommand **requires** this permission |
+| `chatitemsprite.command.help` | OP | permission of `/chatitemsprite help` |
+| `chatitemsprite.command.reload` | OP | permission of `/chatitemsprite reload` |
+| `chatitemsprite.command.version` | OP | permission of `/chatitemsprite version` |
 
 ## Resource Pack
-
 Vanilla sprites are available automatically except some special items.
 For custom items, you need to define the sprite for each custom item.
 
@@ -54,8 +57,7 @@ For custom items, you need to define the sprite for each custom item.
 
 Your Item not displaying in chat? See Guides for all detailed informations.
 
-➡️ [[Atlas & Sprite Guide]]
-
+➡️ [[Atlas & Sprite Guide]] (work in progress)
 ➡️ [[Configuration Guide]]
 
 ---
