@@ -10,6 +10,12 @@
 | `define-vanilla-sprites` | Vanilla item sprite definitions | use this for unsupported items like shield, banner. detail described in [[Atlas & Sprite Guide]] | list(string) | _only examples are written_ |
 | `define-custom-item-sprites` | Custom item sprite definitions | use this for custom items. detail described in [[Atlas & Sprite Guide]] | list(string) | _only examples are written_ |
 ---
+### `update-checker`
+| Config | information | type | default |
+| ------ | ----------- | ---- | ------- |
+| `enabled` | toggle the update checker of plugin | boolean | true |
+| `notify-beta` | include beta versions at update-checker | boolean | false |
+---
 ### `item`
 | Config | information | note | type | default |
 | ------ | ----------- | ---- | ---- | ------- |
@@ -17,6 +23,7 @@
 | `unsupported-vanilla-item-fallback` | Format for unsupported vanilla items | player head, shield etc. detail described in Modes section | string (`text`, `none`) | `"text"` |
 | `unsupported-custom-item-fallback` | Format for unsupported/texture-missing custom items | detail described in Modes section | string (`raw`, `text`, `none`) | `"text"` |
 | `show-hover-info` | Show hover tooltip with full item info | - | boolean | `true` |
+| `hide-amount-when-one` | remove item's amount when amount is 1 | - | boolean | `false` |
 ---
 ### `text-format`
 _information: Display format of item in chat. Normally, they follow config-item's `display-mode`._
@@ -28,7 +35,6 @@ _currently_
 | `"text-only"` | `<gray>[<reset><cis_name><cis_amount_tag><gray>]` | - |
 | `"fallback-none"` | `<gray>[<reset>?<gray>]` | when item fallback happens with fallback `none` mode |
 | `empty-hand-format` | `<gray>[<reset>Empty Hand<gray>]` | when player is holding nothing |
-
 ---
 
 ## Modes
