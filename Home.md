@@ -41,7 +41,7 @@ _note: you can use `/cis` for alias_
 ## Permissions
 | Permission | Default | Description |
 |------------|---------|-------------|
-| `chatitemsprite.use` | OP | permission for using `[item]` in chat. if you don't have this permission, `[item]` won't be converted to item |
+| `chatitemsprite.use` | default | permission for using `[item]` in chat. if you don't have this permission, `[item]` won't be converted to item |
 | `chatitemsprite.commnad` | OP | base permission of `/chatitemsprite` and ChatItemSprite commands. subcommand **requires** this permission |
 | `chatitemsprite.command.help` | OP | permission of `/chatitemsprite help` |
 | `chatitemsprite.command.reload` | OP | permission of `/chatitemsprite reload` |
