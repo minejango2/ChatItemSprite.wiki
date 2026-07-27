@@ -38,11 +38,13 @@ _currently_
 ---
 
 ## Modes
-### `display-mode`
+### fallbacks
 For default, `display-mode` is `"both"`. For this case, item on chat displays `"both"` text format. But if `<cis_sprite>` is null, `display-mode` is ignored and follow `unsupported-vanilla-item-fallback` or `unsupported-custom-item-fallback`. Fallback has 3 methods:
 * `"raw"`: _**(only in custom item fallback)**_ Displayed raw material's sprite by `"sprite-only"` format
 * `"text"`: display item as `"text-only"`.
 * `"none"`: display `fallback-none` (still hovered with `show-hover-info`)
+
+Fallback happens if your helding item is marked as unsupported item in plugin. (shield, banner, etc.) that means, `unsupported-custom-item-fallback` `raw` mode can produce empty component when the raw material is unsupported item. if this case happens, `unsupported-vanilla-item-fallback` will handle it.
 
 ### Custom tags for `text-format` and `amount-tag-format`
 * `<cis_sprite>` - print sprite as MiniMessage <sprite> (works properly in "both", "sprite-only")
