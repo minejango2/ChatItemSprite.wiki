@@ -1,3 +1,6 @@
+
+# WORK IN PROCESS - WILL BE COMPLETED BEFORE SEPTEMBER
+
 ## Introduce
 ChatItemSprite displays the correct item sprite in Minecraft chat, including support for custom item plugins such as ItemsAdder, Oraxen, Nexo, and CraftEngine.
 
