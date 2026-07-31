@@ -1,5 +1,3 @@
-# _WIP_
-
 Unlike other ChatItem plugins, **ChatItemSprite supports displaying sprites on chat**. We are displaying sprites with [MiniMessage's `<sprite>` tag](https://docs.papermc.io/adventure/minimessage/format/#sprite), and this page will describe "how to use `<sprite>` MiniMessage tags."
 
 ## `define-sprites` Format
@@ -12,8 +10,18 @@ To put it simply, [`atlas`](https://minecraft.wiki/w/Atlas) is the category of s
 
 `sprite` is almost like just a texture path on `assets/minecraft/textures`. For example, diamond block's texture is stored in `assets/minecraft/textures/block/diamond_block.png`, which `sprite` component is `minecraft:block/diamond_block`. So the format of diamond block's `<sprite>` tag is `<sprite:"minecraft:blocks":"minecraft:block/diamond_block">`.
 
-### Custom Item
-Each Custom item plugin has a slightly different method for saving sprites.
+### Custom Items
+**(WORK IN PROGRESS)**
+Custom items added by 
+
+ChatItemSprite Each Custom item plugin has a slightly different method for saving sprites
+### ItemsAdder
+ItemsAdder 
+* * `atlas`: blocks are stored in `minecraft:blocks`, items are stored in `minecraft:items` like vanilla
+* * `sprite`: every sprites are stored as their own path, EXCEPT they stored in `\textures` directly (`resourcepack\textures\item.png`); they
+* Oraxen
+* *
+* *
 
 ----
 ## internal item resolves
