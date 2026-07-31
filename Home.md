@@ -4,7 +4,8 @@ ChatItemSprite displays the correct item sprite in Minecraft chat, including sup
 ## Features
 - Display vanilla item in chat **with sprites**!
 - - You can remove the sprite from chat as you want
-- Support for custom item plugins (currently ItemsAdder, Oraxen, Nexo, CraftEngine)
+- Supports [InteractiveChat](https://github.com/LOOHP/InteractiveChat)
+- Supports custom item plugins (currently ItemsAdder, Oraxen, Nexo, CraftEngine)
 - Configurable display sprites
 - Optional hover information
 - Lightweight and dependency-free
