@@ -21,4 +21,4 @@ _note: All of commands need parent permission. For example, `/chatitemsprite set
 ## Other Permissions
 | permission | information | default | note |
 | ---------- | ----------- | ------- | ---- |
-| `chatitemsprite.use` | Allow using the `[item]` tag in chat | true | if false, chat-item tag won't converted to item |
+| `chatitemsprite.use` | Allow using the `[item]` tag in chat | `true` | if `false`, chat-item tag won't converted, just printing raw keyword. |
