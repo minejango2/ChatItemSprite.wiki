@@ -1,20 +1,16 @@
-# 3.0.0
-WIP
-
-# ~2.2.0
-## Basic Commands
-_note: you can use `/cis` for alias_
-| Command | Description |
-|---------|-------------|
-| `/chatitemsprite help` | Print help messages |
-| `/chatitemsprite reload` | Reload the configuration |
-| `/chatitemsprite version` | see the version of ChatItemSprite plugin |
-
-## Basic Permissions
-| Permission | Default | Description |
-|------------|---------|-------------|
-| `chatitemsprite.use` | true (everyone) | permission for using `[item]` in chat. if you set to false for this, `[item]` keyword won't be converted |
-| `chatitemsprite.commnad` | OP | base permission of `/chatitemsprite` and ChatItemSprite commands. subcommand **requires** this permission |
-| `chatitemsprite.command.help` | OP | permission of `/chatitemsprite help` |
-| `chatitemsprite.command.reload` | OP | permission of `/chatitemsprite reload` |
-| `chatitemsprite.command.version` | OP | permission of `/chatitemsprite version` |
+## Table
+| command | information | argument | permission |
+| ------- | ----------- | -------- | ---------- |
+| `/chatitemsprite` | Allows access to ChatItemSprite commands | _on table_ | `chatitemsprite.command` |
+| `/chatitemsprite help` | Shows help information | _on table_ | `chatitemsprite.command.help` |
+| `/chatitemsprite help settings` | Shows settings help | _on table_ | `chatitemsprite.command.help.settings` |
+| `/chatitemsprite help settings sprite` | Shows sprite settings help | N/A | `chatitemsprite.command.help.settings.sprite` |
+| `/chatitemsprite reload` | Reloads the ChatItemSprite plugin | N/A | `chatitemsprite.command.reload` |
+| `/chatitemsprite version` | Checks the latest ChatItemSprite version | N/A | `chatitemsprite.command.version` |
+| `/chatitemsprite settings` | Modifies config settings | _on table_ | `chatitemsprite.command.settings` |
+| `/chatitemsprite settings display-mode` | Modifies `item.display-mode` setting | `both`, `sprite-only`, `text-only` | `chatitemsprite.command.settings.display-mode` |
+| `/chatitemsprite settings vanilla-fallback` | Modifies `item.unsupported-vanilla-item-fallback` setting | `text`, `none` | `chatitemsprite.command.settings.vanilla-fallback` |
+| `/chatitemsprite settings custom-fallback` | Modifies `item.unsupported-custom-item-fallback` setting | `raw`, `text`, `none`| `chatitemsprite.command.settings.custom-fallback` |
+| `/chatitemsprite settings sprite` | Edits `define-sprites` | _on table_ | `chatitemsprite.command.settings.sprite` |
+| `/chatitemsprite settings sprite set` | Adds or sets defined sprites in `define-sprites` | `<key> <value>` | `chatitemsprite.command.settings.sprite.set` |
+| `/chatitemsprite settings sprite remove` | Removes defined sprites from `define-sprites` | `<key>` | `chatitemsprite.command.settings.sprite.remove` |
