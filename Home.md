@@ -15,7 +15,7 @@ ChatItemSprite displays the correct item sprite in Minecraft chat, including sup
 - [**Paper** (from PaperMC)](https://papermc.io/)
 - Minecraft 26.2
 - Java 25
-- **No required plugin!**
+- **No plugins required !**
 
 ### Recommended
 - LuckPerms: for chat format (not item, whole line)
@@ -28,26 +28,8 @@ _(you need to add your sprite manually for custom items)_
 - CraftEngine
 
 ## Installation
-Just like other plugins, just put the plugin into plugins folder!
-
+Just like other plugins, just put the plugin into plugins folder!<br>
 _If supported custom item plugins are installed, ChatItemSprite will automatically detect and use them._
-
-## Basic Commands
-_note: you can use `/cis` for alias_
-| Command | Description |
-|---------|-------------|
-| `/chatitemsprite help` | Print help messages |
-| `/chatitemsprite reload` | Reload the configuration |
-| `/chatitemsprite version` | see the version of ChatItemSprite plugin |
-
-## Basic Permissions
-| Permission | Default | Description |
-|------------|---------|-------------|
-| `chatitemsprite.use` | true (everyone) | permission for using `[item]` in chat. if you set to false for this, `[item]` keyword won't be converted |
-| `chatitemsprite.commnad` | OP | base permission of `/chatitemsprite` and ChatItemSprite commands. subcommand **requires** this permission |
-| `chatitemsprite.command.help` | OP | permission of `/chatitemsprite help` |
-| `chatitemsprite.command.reload` | OP | permission of `/chatitemsprite reload` |
-| `chatitemsprite.command.version` | OP | permission of `/chatitemsprite version` |
 
 ## Resource Pack
 Vanilla sprites are available automatically except some special items.
