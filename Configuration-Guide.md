@@ -1,16 +1,21 @@
-## Configuration List Table
+## Configuration Table
 ### Main
 | Config | information | note | type | default |
 | ------ | ----------- | ---- | ---- | ------- |
 | `enabled` | Toggles the entire plugin feature | - | boolean | `true` |
 | `luckperms-formatting` | Toggles LuckPerms chat. | - | boolean | `false` |
-| `chat-format` | Chat format with LuckPerms prefix. | LuckPerms prefix with [legacy formatting code](https://minecraft.wiki/w/Formatting_codes) still works like LuckPerms, but this plugin will never support legacy formatting code in messages. | string | `false` |
+| `chat-format` | Chat format with LuckPerms prefix. | LuckPerms prefix with [legacy formatting code](https://minecraft.wiki/w/Formatting_codes) still works like LuckPerms, but this plugin will never support legacy formatting code in messages. don't confused with `text-format` | string | `false` |
 | `replace-all` | Replace all "[item]" tags in chat | if false, only the first "[item]" text will be replaced | boolean | `"{prefix} {player}: {message}"` |
-| `amount-tag-format` | <cis_amount_tag> format | refer the `text-format` below | string | " x<cis_amount_number>" |
-| `define-vanilla-sprites` | Vanilla item sprite definitions | use this for unsupported items like shield, banner. detail described in [[Atlas & Sprite Guide]] | list(string) | _only examples are written_ |
-| `define-custom-item-sprites` | Custom item sprite definitions | use this for custom items. detail described in [[Atlas & Sprite Guide]] | list(string) | _only examples are written_ |
+| `amount-tag-format` | `<cis_amount_tag>` format | refer to the `text-format` below | string | " x<cis_amount_number>" |
+| `define-sprites` | Vanilla item sprite definitions | If vanilla, use this for unsupported items like shield, banner. If you are using custom item plugins, you have to define custom sprites(texture path) at here. detail described in [[Atlas & Sprite Guide]] | List\<String> | _examples are written by default, you can delete and add default values on there freely._ |
 ---
-### `update-checker`
+### `compatibility`
+#### `interactive-chat`
+| Config | information | note | type | default |
+| ------ | ----------- | ---- | ---- | ------- |
+| `disable-native-item` | disable InteractiveChat's [item] so ChatItemSprite could handle [item] itself | change `EventPriority` with `chat-event-priority` (described below) | boolean | true |
+---
+### `update-check`
 | Config | information | type | default |
 | ------ | ----------- | ---- | ------- |
 | `enabled` | toggle the update checker of plugin | boolean | true |
@@ -24,6 +29,17 @@
 | `unsupported-custom-item-fallback` | Format for unsupported/texture-missing custom items | detail described in Modes section | string (`raw`, `text`, `none`) | `"text"` |
 | `show-hover-info` | Show hover tooltip with full item info | - | boolean | `true` |
 | `hide-amount-when-one` | remove item's amount when amount is 1 | - | boolean | `false` |
+| `keywords` | | | List\<String> | `"[item]"`, `[i]` |
+
+#### `slot-keywords`
+| slot | type | default | note |
+| ---- | ---- | ------- | ---- |
+| `hand` | List\<String> | `"hand"`, `"mainhand"`, `"main"` | if no slot subtags are provided, plugin will display item on hand |
+| `offhand` | List\<String> | `"offhand"` | - |
+| `head` | List\<String> | `"head"`, `"helmet"` | - |
+| `chest` | List\<String> | `"chest"`, `"chestplate"` | - |
+| `legs` | List\<String> | `"legs"`, `"leggins"` | - |
+| `feet` | List\<String> | `"feet"`, `"boots"` | - |
 ---
 ### `text-format`
 _information: Display format of item in chat. Normally, they follow config-item's `display-mode`._
@@ -34,7 +50,17 @@ _currently_
 | `"sprite-only"` | `<gray>[<reset><cis_sprite><gray>]` | - |
 | `"text-only"` | `<gray>[<reset><cis_name><cis_amount_tag><gray>]` | - |
 | `"fallback-none"` | `<gray>[<reset>?<gray>]` | when item fallback happens with fallback `none` mode |
-| `empty-hand-format` | `<gray>[<reset>Empty Hand<gray>]` | when player is holding nothing |
+
+#### `empty-format`
+| slot | type | default | note |
+| ---- | ---- | ------- | ---- |
+| `hand` | String | `"<gray>[Empty Hand]"` | - |
+| `offhand` | String | `"<gray>[Empty Offhand]"` | - |
+| `head` | String | `"<gray>[No Helmet]"` | - |
+| `chest` | String | `"<gray>[No Chestplate]"` | - |
+| `legs` | String | `"<gray>[No Leggings]"` | - |
+| `feet` | String | `"<gray>[No Boots]"` | - |
+
 ---
 
 ## Modes
@@ -51,7 +77,6 @@ Fallback happens if your helding item is marked as unsupported item in plugin. (
 * `<cis_name>` - print localized item name (works properly in "both", "text-only")
 * `<cis_amount_tag>` - print amount-tag-format (works properly in "both", "sprite-only", "text-only")
 * `<cis_amount_number>` - print item's amount, ONLY in `amount-tag-format` (`<cis_amount_tag>`)
-* _[DEPRECATED] `<cis_amount>` - print item's amount. (`hide-amount-when-one` WON'T WORK. works properly in "both", "sprite-only", "text-only")_
 
 ### Sprite Definitions
 see [[Atlas & Sprite Guide]].
