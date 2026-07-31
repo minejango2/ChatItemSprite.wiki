@@ -33,7 +33,7 @@ Just like other plugins, just put the plugin into plugins folder!
 
 _If supported custom item plugins are installed, ChatItemSprite will automatically detect and use them._
 
-## Commands
+## Basic Commands
 _note: you can use `/cis` for alias_
 | Command | Description |
 |---------|-------------|
@@ -41,10 +41,10 @@ _note: you can use `/cis` for alias_
 | `/chatitemsprite reload` | Reload the configuration |
 | `/chatitemsprite version` | see the version of ChatItemSprite plugin |
 
-## Permissions
+## Basic Permissions
 | Permission | Default | Description |
 |------------|---------|-------------|
-| `chatitemsprite.use` | default | permission for using `[item]` in chat. if you don't have this permission, `[item]` won't be converted to item |
+| `chatitemsprite.use` | true (everyone) | permission for using `[item]` in chat. if you set to false for this, `[item]` keyword won't be converted |
 | `chatitemsprite.commnad` | OP | base permission of `/chatitemsprite` and ChatItemSprite commands. subcommand **requires** this permission |
 | `chatitemsprite.command.help` | OP | permission of `/chatitemsprite help` |
 | `chatitemsprite.command.reload` | OP | permission of `/chatitemsprite reload` |
