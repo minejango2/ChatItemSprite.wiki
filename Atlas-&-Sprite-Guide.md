@@ -1,24 +1,28 @@
 Unlike other ChatItem plugins, **ChatItemSprite supports displaying sprites on chat**. We are displaying sprites with [MiniMessage's `<sprite>` tag](https://docs.papermc.io/adventure/minimessage/format/#sprite), and this page will describe "how to use `<sprite>` MiniMessage tags."
 
 ## `define-sprites` Format
-Our `define-sprites` is just a `String`, which you'll put `<sprite>` on almost every situations. Additionaly, you can dye your display sprite with <color> MiniMessage tags if you want. ("<green><sprite:blocks:block/white_wool>" etc.)
+Our `define-sprites` is just a `String`, which you'll put `<sprite>` tag on almost every situations. Additionally, you can add a color to your display sprite with <color> MiniMessage tags if you want. ("<green><sprite:blocks:block/white_wool>" etc.)
 
 ### `<sprite>`
 The basic format of `<sprite>` tag is `<sprite[:atlas]:sprite>`.
 
-To put it simply, [`atlas`](https://minecraft.wiki/w/Atlas) is the category of sprite. In most situations, you'll use `minecraft:blocks` and `minecraft:items`. For special items, (block entities like decorated pot, chests, shulker boxes etc.) they maybe could use their own atlases like `minecraft:decorated_pots`, `minecraft:chests` and `minecraft:shulker_boxes`. You need to search for those special items' atlas (for example, you can check on game file: `asstes/minecraft/atlas` in version jar. (which is on `%appdata%\.minecraft\versions`))
+To put it simply, [`atlas`](https://minecraft.wiki/w/Atlas) is the category of sprite. In most situations, you'll use `minecraft:blocks` and `minecraft:items`. For special items, (block entities such as decorated pot, chests, shulker boxes etc.) they may use their own atlases like `minecraft:decorated_pots`, `minecraft:chests` and `minecraft:shulker_boxes`. You may need to look up the atlas used by those special items like these. (for example, you can check on game files: `assets/minecraft/atlas` in version jar. (which is on `%appdata%\.minecraft\versions`))
 
-`sprite` is almost like just a texture path on `assets/minecraft/textures`. For example, diamond block's texture is stored in `assets/minecraft/textures/block/diamond_block.png`, which `sprite` component is `minecraft:block/diamond_block`. So the format of diamond block's `<sprite>` tag is `<sprite:"minecraft:blocks":"minecraft:block/diamond_block">`.
+`sprite` is almost like just a texture path on `assets/minecraft/textures`. For example, diamond block's texture is stored in `assets/minecraft/textures/block/diamond_block.png`, the corresponding sprite path is `minecraft:block/diamond_block`. So the format of diamond block's `<sprite>` tag is `<sprite:"minecraft:blocks":"minecraft:block/diamond_block">`.
+
+### `<head64>`
+ChatItemSprite has their own custom MiniMessage tag, `<head64>`. This tag will display the head that based with base64. You can use this tag at `define-sprites`. For example, if you want to add a sprite for trapped chest, you can simply add: `"trapped_chest": <head64:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjc1YmNmZjJlNzRkZWVkMzdhMzE5YTFmNDA0ZTcwZDA2YTVmMzYwY2FjZWU5OWM3MTM0NmYzODU2MGNiZDcyYSJ9fX0=>` (example head from [minecraft-heads.com](https://minecraft-heads.com/custom-heads/head/106305-trapped-chest))
+
 
 ### Custom Items
-Custom items added via plugins are **not** detected as distinct item from vanilla, so ChatItemSprite has to proceed these items manully. Currently, ChatItemSprite supports 4 Custom Item Plugins. (ItemsAdder, Oraxen, Nexo, CraftEngine)
+Custom items added by plugins are **not** detected as distinct item from vanilla ones, so ChatItemSprite has to process these items manually. Currently, ChatItemSprite supports four custom item plugins. (ItemsAdder, Oraxen, Nexo, CraftEngine)
 
-If you want to display your custom items with sprites on chat, you need to define your custom item's display sprite in `define-sprites`. the format is `"<plugin>:<item_id>": "<sprite> MiniMessage string"`. For example, if you want to define ItemsAdder's `custom_sword` in `custom_pack`, you have to add `"itemsadder:custom_pack:custom_sword": "<sprite:items:"custom_pack:custom_sword">"`. Remember, custom pack is NOT an `atlas` name. 
+If you want to display your custom items with sprites on chat, you need to define your custom item's display sprite in `define-sprites`. the format is `"<plugin>:<item_id>": "<sprite> MiniMessage string"`. For example, if you want to define ItemsAdder's `custom_sword` in `custom_pack`, add `"itemsadder:custom_pack:custom_sword": "<sprite:items:"custom_pack:custom_sword">"`. **Note that the custom pack is not the atlas name.**
 
-Each Custom item plugin has a slightly different method for saving sprites:
+Each custom item plugin has a slightly different method for saving sprites:
 
 ### ItemsAdder
-_note: ChatItemSprite has custom ItemsAdder fallback bringing `textures:` in ItemsAdder's item configs' `resources:`. If custom item is using custom models, (`.json`) ItemsAdder fallback is **not** able to bring it._
+_note: ChatItemSprite includes an ItemsAdder fallback that reads the `textures:` field from an item config's `resources:` section. If custom item uses custom models, (`.json`) ItemsAdder fallback **cannot** resolve it._
 * `atlas`: blocks are stored in `minecraft:blocks`, items are stored in `minecraft:items` like vanilla
 * `sprite`: every sprites are stored as their own path with pack name like `pack_name:custom/custom_item`, EXCEPT they stored in `\textures` directly (`resourcepack\textures\custom_item.png`); they need to moved in folders (like `resourcepack\textures\custom\custom_item.png`)
 
@@ -26,22 +30,22 @@ _note: ChatItemSprite has custom ItemsAdder fallback bringing `textures:` in Ite
 * `atlas`: every blocks and items are stored in `minecraft:items`.
 * `sprite`: every sprites are stored as their own path like `minecraft:default/amethyst_ore`.
 
-### Nexo (LACK OF INFORMATION)
-_I wasn't able to reach about Nexo's sprite store method, please made an issue on Github or contact me with minejango2@gmail.com for these informations_
+### Nexo (wip)
+_I wasn't able to find information about how Nexo stores sprites, please create an issue on Github or contact me with minejango2@gmail.com with this information_
 
 ### CraftEngine
 * `atlas`: blocks are stored in `minecraft:blocks`, items are stored in `minecraft:items` like vanilla
 * `sprite`: every sprites are stored as their own path like `minecraft:item/custom/drill_selected` (if you stored your sprites at `assets\pack_name`, the sprite format will be `pack_name:own/path/`)
 
 ----
-## internal item resolves
-_(check [BlockResolver.java](https://github.com/minejango2/ChatItemSprite/blob/main/src/main/java/minej/minejango2/chatitemsprite/renderer/BlockResolver.java) or [SpriteLookupResolver.java](https://github.com/minejango2/ChatItemSprite/blob/main/src/main/java/minej/minejango2/chatitemsprite/renderer/SpriteLookupResolver.java) for internal fix methods)_
-Some items sprites are not simple; Some of them are using other block's sprite (like carpet), or using multiple sprites (like crafting table) etc. So ChatItemSprite internally define their display sprites. Additively, some blocks' prefix (`waxed_`, `infested_`) are automatically removed internally for convenience. 
+## Internal Sprite Resolutions
+_(check [BlockResolver.java](https://github.com/minejango2/ChatItemSprite/blob/main/src/main/java/minej/minejango2/chatitemsprite/renderer/BlockResolver.java) or [SpriteLookupResolver.java](https://github.com/minejango2/ChatItemSprite/blob/main/src/main/java/minej/minejango2/chatitemsprite/renderer/SpriteLookupResolver.java) for internal resolution methods)_
+Some items sprites are not simple; Some of them are use another block's sprite (like carpet), or use multiple sprites (like crafting table) etc. So ChatItemSprite defines their display sprites internally. Additionally, some blocks' prefixes (`waxed_`, `infested_`) are automatically removed internally for convenience. 
 
-All of this internal autofixes are **overridden by `define-sprites`**.
+All of this internal automatic mappings are **overridden by `define-sprites`**.
 
 ### "material + `_top`"
-final string: `"<sprite:atlas:material_top>"`
+Generated string: `"<sprite:atlas:path/material_top>"`
 * (Normal, Stripped) Logs (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak), (Normal, Stripped) Nether Stems (crimson, warped)
 * `anvil`
 * `barrel`
@@ -62,7 +66,7 @@ final string: `"<sprite:atlas:material_top>"`
 * `sticky_piston`
 
 ### "material name + `_side`"
-final string: `"<sprite:atlas:material_side>"`
+Generated string: `"<sprite:atlas:path/material_side>"`
 * Nyliums (crimson, warped)
 * `ancient_debris`
 * `basalt`
@@ -87,7 +91,7 @@ final string: `"<sprite:atlas:material_side>"`
 * `target`
 
 ### "material name + `_front`"
-final string: `"<sprite:atlas:material_front>"`
+Generated string: `"<sprite:atlas:path/material_front>"`
 * `bee_nest`
 * `beehive`
 * `blast_furnace`
@@ -101,15 +105,15 @@ final string: `"<sprite:atlas:material_front>"`
 * `sunflower`
 
 ### "material name + `_back`"
-final string: `"<sprite:atlas:material_back>"`
+Generated string: `"<sprite:atlas:path/material_back>"`
 * Command Blocks (impulse, chain, repeat)
 
 ### "material name + `_plant`"
-final string: `"<sprite:atlas:material_plant>"`
+Generated string: `"<sprite:atlas:path/material_plant>"`
 * `azalea`
 * Nether vines (crimson, warped)
 
-### using other item's sprite
+### Using other item's sprite
 * Carpets - Wools
 * * Moss Carpets - Moss Blocks
 * Glass Panes - Glasses
@@ -117,7 +121,8 @@ final string: `"<sprite:atlas:material_plant>"`
 * `debug_stick` - `stick`
 * `snow_block` - `snow` (they are different block)
 
-### blocks that using `minecraft:items` atlas' sprites
+### Blocks that use `minecraft:items` atlas' sprites
+Generated string: `"<sprite:items:item/material>"`
 * Doors (iron, oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak, crimson, warped)
 * Signs, Hanging Signs (iron, oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak, crimson, warped)
 * `bamboo`
@@ -153,7 +158,8 @@ final string: `"<sprite:atlas:material_plant>"`
 * `wheat`
 * `wildflowers`
 
-### using colors at front
+### Addiing Colors
+Generated string: `"<color:#hex><sprite:atlas:path/material>"`
 | material | color | note |
 | -------- | ----- | ---- |
 | `acacia_leaves` | `#48b518` | - |
@@ -170,6 +176,9 @@ final string: `"<sprite:atlas:material_plant>"`
 | `spruce_leaves` | `#619961` | - |
 | `tall_grass` | `#7cbd6b` | add suffix `_top` |
 | `vine` | `#48b518` | - |
+
+### Mob heads
+`zombie_head` - `"<head:entity/zombie/zombie>"`
 
 ### other custom defines
 | material | string |
