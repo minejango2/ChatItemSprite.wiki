@@ -17,3 +17,8 @@ _all of command's permission requires `OP` by default._
 | `/chatitemsprite settings sprite remove` | Removes defined sprites from `define-sprites` | `<key>` | `chatitemsprite.command.settings.sprite.remove` |
 
 _note: All of commands need parent permission. For example, `/chatitemsprite settings sprite set` command's required permission is not only `chatitemsprite.command.settings.sprite.set`, but `chatitemsprite.command.settings.sprite`, `chatitemsprite.command.settings`, **AND** `chatitemsprite.command`. You can bypass this by enabling `chatitemsprite.command.*`_
+
+## Other Permissions
+| permission | information | default | note |
+| ---------- | ----------- | ------- | ---- |
+| `chatitemsprite.use` | Allow using the `[item]` tag in chat | true | if false, chat-item tag won't converted to item |
