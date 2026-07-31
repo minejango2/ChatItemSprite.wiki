@@ -14,3 +14,133 @@ To put it simply, [`atlas`](https://minecraft.wiki/w/Atlas) is the category of s
 
 ### Custom Item
 Each Custom item plugin has a slightly different method for saving sprites.
+
+
+## internal item resolves
+_(check [BlockResolver.java](https://github.com/minejango2/ChatItemSprite/blob/main/src/main/java/minej/minejango2/chatitemsprite/renderer/BlockResolver.java) for raw/recent update)_
+Some items sprites are not simple; Some of them are using other block's sprite (like carpet), or using multiple sprites (like crafting table) etc. So ChatItemSprite internally define their display sprites.
+
+### + `_top`
+* Logs, Stems
+* Stripped Logs, Stripped Stems
+* `anvil`
+* `barrel`
+* `big_dripleaf`
+* `cartography_table`
+* `chipped_anvil`
+* `damaged_anvil`
+* `daylight_detector`
+* `glass`
+* `honey_block`
+* `jigsaw`
+* `jukebox`
+* `lilac`
+* `peony`
+* `rose_bush`
+* `scaffolding`
+* `small_dripleaf`
+* `sticky_piston`
+
+### + `_side`
+* Nyliums
+* `ancient_debris`
+* `basalt`
+* `composter`
+* `dirt_path`
+* `enchanting_table`
+* `end_portal_frame`
+* `flowering_azalea`
+* `grass_block`
+* `lodestone`
+* `mycelium`
+* `piston`
+* `podzol`
+* `polished_basalt`
+* `purpur_pillar`
+* `quartz_pillar`
+* `reinforced_deepslate`
+* `sculk_catalyst`
+* `sculk_sensor`
+* `sculk_shrieker`
+* `stonecutter`
+* `target`
+
+### + `_front`
+* `bee_nest`
+* `beehive`
+* `blast_furnace`
+* `crafting_table`
+* `fletching_table`
+* `furnace`
+* `loom`
+* `observer`
+* `smithing_table`
+* `smoker`
+* `sunflower`
+
+### + `_plant`
+* `azalea`
+* `twisting_vines`
+* `weeping_vines`
+
+### other custom defines
+| material | string |
+| -------- | ------ |
+| `calibrated_sculk_sensor` | `"<sprite:blocks:block/calibrated_sculk_sensor_input_side>"` |
+| `chain_command_block` | `"<sprite:blocks:block/chain_command_block_back>"` |
+| `chiseled_bookshelf` | `"<sprite:blocks:block/chiseled_bookshelf_empty>"` |
+| `command_block` | `"<sprite:blocks:block/command_block_back>"` |
+| `conduit` | `"<sprite:blocks:entity/conduit/break_particle>"` |
+| `crafter` | `"<sprite:blocks:block/crafter_north>"` |
+| `decorated_pot` | `"<sprite:decorated_pot:entity/decorated_pot/decorated_pot_side>"` |
+| `dried_ghast` | `"<sprite:blocks:block/dried_ghast_hydration_0_north>"` |
+| `grindstone` | `"<sprite:blocks:block/grindstone_round>"` |
+| `lectern` | `"<sprite:blocks:block/lectern_base>"` |
+| `moss_carpet` | `"<sprite:blocks:block/moss_block>"` |
+| `repeating_command_block` | `"<sprite:blocks:block/repeating_command_block_back>"` |
+| `respawn_anchor` | `"<sprite:blocks:block/respawn_anchor_side0>"` |
+| `snow_block` | `"<sprite:blocks:block/snow>"` |
+| `sticky_piston` | `"<sprite:blocks:block/piston_top_sticky>"` |
+| `suspicious_gravel` | `"<sprite:blocks:block/suspicious_gravel_0>"` |
+| `suspicious_sand` | `"<sprite:blocks:block/suspicious_sand_0>"` |
+| `trial_spawner` | `"<sprite:blocks:block/trial_spawner_side_inactive>"` |
+| `vault` | `"<sprite:blocks:block/vault_front_off>"` |
+
+
+### block that using `minecraft:items` atlas' sprites
+* `bamboo`
+* `barrier`
+* `bell`
+* `brewing_stand`
+* `cake`
+* `campfire`
+* `candle`
+* `cauldron`
+* `comparator`
+* `flower_pot`
+* `hopper`
+* `iron_chain`
+* `iron_door`
+* `kelp`
+* `lantern`
+* `leaf_litter`
+* `nether_wart`
+* `pink_petals`
+* `pitcher_plant`
+* `pointed_dripstone`
+* `repeater`
+* `resin_clump`
+* `sea_pickle`
+* `sniffer_egg`
+* `soul_campfire`
+* `soul_lantern`
+* `structure_void`
+* `sugar_cane`
+* `sulfur_spike`
+* `turtle_egg`
+* `wheat`
+* `wildflowers`
+
+### other custom defines
+
+### color
