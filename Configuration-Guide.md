@@ -1,3 +1,4 @@
+_written based on ChatItemSprite 3.0.0._
 ## Configuration Table
 ### Main
 | Config | information | note | type | default |
