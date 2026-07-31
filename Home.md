@@ -21,11 +21,13 @@ ChatItemSprite displays the correct item sprite in Minecraft chat, including sup
 - LuckPerms: for chat format (not item, whole line)
 
 ### Supported Plugin (Custom Item Plugins)
-_(you need to add your sprite manually for custom items)_
-- ItemsAdder _(Have an automatic sprite fallback, still recommend to define sprite manually by config)_
-- Oraxen
-- Nexo _(Not Tested)_
-- CraftEngine
+- Chat Plugins
+- - InteractiveChat
+- Custom Item Plugins _(you need to add your sprite manually for custom items)_
+- - ItemsAdder
+- - Oraxen
+- - Nexo _(Not Tested)_
+- - CraftEngine
 
 ## Installation
 Just like other plugins, just put the plugin into plugins folder!<br>
