@@ -15,6 +15,7 @@ ChatItemSprite displays the correct item sprite in Minecraft chat, including sup
 - [**Paper** (from PaperMC)](https://papermc.io/)
 - Minecraft 26.2
 - Java 25
+- **No required plugin!**
 
 ### Recommended
 - LuckPerms: for chat format (not item, whole line)
