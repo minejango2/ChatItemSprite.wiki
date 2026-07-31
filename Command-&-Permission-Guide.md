@@ -1,8 +1,9 @@
-## Table
-| command | information | argument | permission |
-| ------- | ----------- | -------- | ---------- |
+## Command-Permission Table
+_all of command's permission requires `OP` by default._
+| command | information | argument | permission | default |
+| ------- | ----------- | -------- | ---------- | ------- |
 | `/chatitemsprite` | Allows access to ChatItemSprite commands | _this table_ | `chatitemsprite.command` |
-| `/chatitemsprite help` | Shows help information | _on table_ | `chatitemsprite.command.help` |
+| `/chatitemsprite help` | Shows help information | _right below_ | `chatitemsprite.command.help` |
 | `/chatitemsprite help settings` | Shows settings help | _right below_ | `chatitemsprite.command.help.settings` |
 | `/chatitemsprite help settings sprite` | Shows sprite settings help | N/A | `chatitemsprite.command.help.settings.sprite` |
 | `/chatitemsprite reload` | Reloads the ChatItemSprite plugin | N/A | `chatitemsprite.command.reload` |
@@ -14,3 +15,5 @@
 | `/chatitemsprite settings sprite` | Edits `define-sprites` | _right below_ | `chatitemsprite.command.settings.sprite` |
 | `/chatitemsprite settings sprite set` | Adds or sets defined sprites in `define-sprites` | `<key> <value>` | `chatitemsprite.command.settings.sprite.set` |
 | `/chatitemsprite settings sprite remove` | Removes defined sprites from `define-sprites` | `<key>` | `chatitemsprite.command.settings.sprite.remove` |
+
+_note: All of commands need parent permission. For example, `/chatitemsprite settings sprite set` command's required permission is not only `chatitemsprite.command.settings.sprite.set`, but `chatitemsprite.command.settings.sprite`, `chatitemsprite.command.settings`, **AND** `chatitemsprite.command`. You can bypass this by enabling `chatitemsprite.command.*`_
