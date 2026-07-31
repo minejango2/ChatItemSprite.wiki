@@ -17,10 +17,10 @@ Each Custom item plugin has a slightly different method for saving sprites.
 
 ----
 ## internal item resolves
-_(check [BlockResolver.java](https://github.com/minejango2/ChatItemSprite/blob/main/src/main/java/minej/minejango2/chatitemsprite/renderer/BlockResolver.java) for raw/recent update)_
-Some items sprites are not simple; Some of them are using other block's sprite (like carpet), or using multiple sprites (like crafting table) etc. So ChatItemSprite internally define their display sprites.
+_(check [BlockResolver.java](https://github.com/minejango2/ChatItemSprite/blob/main/src/main/java/minej/minejango2/chatitemsprite/renderer/BlockResolver.java) or [SpriteLookupResolver.java](https://github.com/minejango2/ChatItemSprite/blob/main/src/main/java/minej/minejango2/chatitemsprite/renderer/SpriteLookupResolver.java) for internal fix methods)_
+Some items sprites are not simple; Some of them are using other block's sprite (like carpet), or using multiple sprites (like crafting table) etc. So ChatItemSprite internally define their display sprites. Additively, some blocks' prefix (`waxed_`, `infested_`) are automatically removed internally for convenience. 
 
-
+All of this internal autofixes are **overridden by `define-sprites`**.
 
 ### "material + `_top`"
 final string: `"<sprite:atlas:material_top>"`
@@ -99,7 +99,7 @@ final string: `"<sprite:atlas:material_plant>"`
 * `debug_stick` - `stick`
 * `snow_block` - `snow` (they are different block)
 
-### block that using `minecraft:items` atlas' sprites
+### blocks that using `minecraft:items` atlas' sprites
 * Doors (iron, oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak, crimson, warped)
 * Signs, Hanging Signs (iron, oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak, crimson, warped)
 * `bamboo`
