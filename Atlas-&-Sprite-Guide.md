@@ -20,9 +20,8 @@ Each Custom item plugin has a slightly different method for saving sprites.
 _(check [BlockResolver.java](https://github.com/minejango2/ChatItemSprite/blob/main/src/main/java/minej/minejango2/chatitemsprite/renderer/BlockResolver.java) for raw/recent update)_
 Some items sprites are not simple; Some of them are using other block's sprite (like carpet), or using multiple sprites (like crafting table) etc. So ChatItemSprite internally define their display sprites.
 
-### + `_top`
-* Logs, Stems
-* Stripped Logs, Stripped Stems
+### "material name + `_top`"
+* (Normal, Stripped) Logs (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak), (Normal, Stripped) Nether Stems (crimson, warped)
 * `anvil`
 * `barrel`
 * `big_dripleaf`
@@ -41,8 +40,8 @@ Some items sprites are not simple; Some of them are using other block's sprite (
 * `small_dripleaf`
 * `sticky_piston`
 
-### + `_side`
-* Nyliums
+### "material name + `_side`"
+* Nyliums (crimson, warped)
 * `ancient_debris`
 * `basalt`
 * `composter`
@@ -65,7 +64,7 @@ Some items sprites are not simple; Some of them are using other block's sprite (
 * `stonecutter`
 * `target`
 
-### + `_front`
+### "material name + `_front`"
 * `bee_nest`
 * `beehive`
 * `blast_furnace`
@@ -78,36 +77,23 @@ Some items sprites are not simple; Some of them are using other block's sprite (
 * `smoker`
 * `sunflower`
 
-### + `_plant`
+### "material name + `_back`"
+* Command Blocks (impulse, chain, repeat)
+
+### "material name + `_plant`"
 * `azalea`
-* `twisting_vines`
-* `weeping_vines`
+* Nether vines (crimson, warped)
 
-### other custom defines
-| material | string |
-| -------- | ------ |
-| `calibrated_sculk_sensor` | `"<sprite:blocks:block/calibrated_sculk_sensor_input_side>"` |
-| `chain_command_block` | `"<sprite:blocks:block/chain_command_block_back>"` |
-| `chiseled_bookshelf` | `"<sprite:blocks:block/chiseled_bookshelf_empty>"` |
-| `command_block` | `"<sprite:blocks:block/command_block_back>"` |
-| `conduit` | `"<sprite:blocks:entity/conduit/break_particle>"` |
-| `crafter` | `"<sprite:blocks:block/crafter_north>"` |
-| `decorated_pot` | `"<sprite:decorated_pot:entity/decorated_pot/decorated_pot_side>"` |
-| `dried_ghast` | `"<sprite:blocks:block/dried_ghast_hydration_0_north>"` |
-| `grindstone` | `"<sprite:blocks:block/grindstone_round>"` |
-| `lectern` | `"<sprite:blocks:block/lectern_base>"` |
-| `moss_carpet` | `"<sprite:blocks:block/moss_block>"` |
-| `repeating_command_block` | `"<sprite:blocks:block/repeating_command_block_back>"` |
-| `respawn_anchor` | `"<sprite:blocks:block/respawn_anchor_side0>"` |
-| `snow_block` | `"<sprite:blocks:block/snow>"` |
-| `sticky_piston` | `"<sprite:blocks:block/piston_top_sticky>"` |
-| `suspicious_gravel` | `"<sprite:blocks:block/suspicious_gravel_0>"` |
-| `suspicious_sand` | `"<sprite:blocks:block/suspicious_sand_0>"` |
-| `trial_spawner` | `"<sprite:blocks:block/trial_spawner_side_inactive>"` |
-| `vault` | `"<sprite:blocks:block/vault_front_off>"` |
-
+### using other block's sprite
+* Carpets - Wools
+* * Moss Carpets - Moss Blocks
+* Glass Panes - Glasses
+* (Normal, Stripped) Woods, Hyphaes - (Normal, Stripped) Logs, Stems
+* `snow_block` - `snow` (they are different block)
 
 ### block that using `minecraft:items` atlas' sprites
+* Doors (iron, oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak, crimson, warped)
+* Signs, Hanging Signs (iron, oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak, crimson, warped)
 * `bamboo`
 * `barrier`
 * `bell`
@@ -141,6 +127,39 @@ Some items sprites are not simple; Some of them are using other block's sprite (
 * `wheat`
 * `wildflowers`
 
-### other custom defines
+### using colors at front
+| material | color | note |
+| -------- | ----- | ---- |
+| `acacia_leaves` | `#48b518` | - |
+| `birch_leaves` | `#80a755` | - |
+| `bush` | `#7cbd6b` | - |
+| `dark_oak_leaves` | `#48b518` | - |
+| `fern` | `#7cbd6b` | - |
+| `jungle_leaves` | `#48b518` | - |
+| `large_fern` | `#7cbd6b` | add suffix `_top` |
+| `lily_pad` | `#71c35c` | - |
+| `mangrove_leaves` | `#92c648` | - |
+| `oak_leaves` | `#48b518` | - |
+| `short_grass` | `#7cbd6b` | - |
+| `spruce_leaves` | `#619961` | - |
+| `tall_grass` | `#7cbd6b` | add suffix `_top` |
+| `vine` | `#48b518` | - |
 
-### color
+### other custom defines
+| material | string |
+| -------- | ------ |
+| `calibrated_sculk_sensor` | `"<sprite:blocks:block/calibrated_sculk_sensor_input_side>"` |
+| `chiseled_bookshelf` | `"<sprite:blocks:block/chiseled_bookshelf_empty>"` |
+| `conduit` | `"<sprite:blocks:entity/conduit/break_particle>"` |
+| `crafter` | `"<sprite:blocks:block/crafter_north>"` |
+| `decorated_pot` | `"<sprite:decorated_pot:entity/decorated_pot/decorated_pot_side>"` |
+| `dried_ghast` | `"<sprite:blocks:block/dried_ghast_hydration_0_north>"` |
+| `grindstone` | `"<sprite:blocks:block/grindstone_round>"` |
+| `lectern` | `"<sprite:blocks:block/lectern_base>"` |
+| `moss_carpet` | `"<sprite:blocks:block/moss_block>"` |
+| `respawn_anchor` | `"<sprite:blocks:block/respawn_anchor_side0>"` |
+| `sticky_piston` | `"<sprite:blocks:block/piston_top_sticky>"` |
+| `suspicious_gravel` | `"<sprite:blocks:block/suspicious_gravel_0>"` |
+| `suspicious_sand` | `"<sprite:blocks:block/suspicious_sand_0>"` |
+| `trial_spawner` | `"<sprite:blocks:block/trial_spawner_side_inactive>"` |
+| `vault` | `"<sprite:blocks:block/vault_front_off>"` |
