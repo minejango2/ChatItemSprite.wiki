@@ -16,14 +16,23 @@ Custom items added via plugins are **not** detected as distinct item from vanill
 
 If you want to display your custom items with sprites on chat, you need to define your custom item's display sprite in `define-sprites`. the format is `"<plugin>:<item_id>": "<sprite> MiniMessage string"`. For example, if you want to define ItemsAdder's `custom_sword` in `custom_pack`, you have to add `"itemsadder:custom_pack:custom_sword": "<sprite:items:"custom_pack:custom_sword">"`. Remember, custom pack is NOT an `atlas` name. 
 
-ChatItemSprite Each Custom item plugin has a slightly different method for saving sprites
+Each Custom item plugin has a slightly different method for saving sprites:
+
 ### ItemsAdder
-ChatItemSprite has custom ItemsAdder fallback bringing `textures:` in ItemsAdder's item configs' `resources:`. If custom item is using custom models ore 
-* * `atlas`: blocks are stored in `minecraft:blocks`, items are stored in `minecraft:items` like vanilla
-* * `sprite`: every sprites are stored as their own path, EXCEPT they stored in `\textures` directly (`resourcepack\textures\item.png`); they
-* Oraxen
-* *
-* *
+_note: ChatItemSprite has custom ItemsAdder fallback bringing `textures:` in ItemsAdder's item configs' `resources:`. If custom item is using custom models, (`.json`) ItemsAdder fallback is **not** able to bring it._
+* `atlas`: blocks are stored in `minecraft:blocks`, items are stored in `minecraft:items` like vanilla
+* `sprite`: every sprites are stored as their own path with pack name like `pack_name:custom/custom_item`, EXCEPT they stored in `\textures` directly (`resourcepack\textures\custom_item.png`); they need to moved in folders (like `resourcepack\textures\custom\custom_item.png`)
+
+### Oraxen
+* `atlas`: every blocks and items are stored in `minecraft:items`.
+* `sprite`: every sprites are stored as their own path like `minecraft:default/amethyst_ore`.
+
+### Nexo
+_I wasn't able to reach about Nexo's sprite store method, please made an issue on Github or contact me with minejango2@gmail.com for these informations_
+
+### CraftEngine
+* `atlas`: blocks are stored in `minecraft:blocks`, items are stored in `minecraft:items` like vanilla
+* `sprite`: every sprites are stored as their own path like `minecraft:item/custom/drill_selected`
 
 ----
 ## internal item resolves
