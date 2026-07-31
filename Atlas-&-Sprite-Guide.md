@@ -32,7 +32,7 @@ _I wasn't able to reach about Nexo's sprite store method, please made an issue o
 
 ### CraftEngine
 * `atlas`: blocks are stored in `minecraft:blocks`, items are stored in `minecraft:items` like vanilla
-* `sprite`: every sprites are stored as their own path like `minecraft:item/custom/drill_selected`
+* `sprite`: every sprites are stored as their own path like `minecraft:item/custom/drill_selected` (if you stored your sprites at `assets\pack_name`, the sprite format will be `pack_name:own/path/`)
 
 ----
 ## internal item resolves
