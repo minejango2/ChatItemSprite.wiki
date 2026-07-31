@@ -1,7 +1,7 @@
 ## Command-Permission Table
 _all of command's permission requires `OP` by default._
-| command | information | argument | permission | default |
-| ------- | ----------- | -------- | ---------- | ------- |
+| command | information | argument | permission |
+| ------- | ----------- | -------- | ---------- |
 | `/chatitemsprite` | Allows access to ChatItemSprite commands | _this table_ | `chatitemsprite.command` |
 | `/chatitemsprite help` | Shows help information | _right below_ | `chatitemsprite.command.help` |
 | `/chatitemsprite help settings` | Shows settings help | _right below_ | `chatitemsprite.command.help.settings` |
