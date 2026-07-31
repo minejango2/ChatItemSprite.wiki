@@ -10,8 +10,7 @@ To put it simply, [`atlas`](https://minecraft.wiki/w/Atlas) is the category of s
 
 `sprite` is almost like just a texture path on `assets/minecraft/textures`. For example, diamond block's texture is stored in `assets/minecraft/textures/block/diamond_block.png`, which `sprite` component is `minecraft:block/diamond_block`. So the format of diamond block's `<sprite>` tag is `<sprite:"minecraft:blocks":"minecraft:block/diamond_block">`.
 
-### Custom Items (WORK IN PROGRESS)
-
+### Custom Items
 Custom items added via plugins are **not** detected as distinct item from vanilla, so ChatItemSprite has to proceed these items manully. Currently, ChatItemSprite supports 4 Custom Item Plugins. (ItemsAdder, Oraxen, Nexo, CraftEngine)
 
 If you want to display your custom items with sprites on chat, you need to define your custom item's display sprite in `define-sprites`. the format is `"<plugin>:<item_id>": "<sprite> MiniMessage string"`. For example, if you want to define ItemsAdder's `custom_sword` in `custom_pack`, you have to add `"itemsadder:custom_pack:custom_sword": "<sprite:items:"custom_pack:custom_sword">"`. Remember, custom pack is NOT an `atlas` name. 
@@ -27,7 +26,7 @@ _note: ChatItemSprite has custom ItemsAdder fallback bringing `textures:` in Ite
 * `atlas`: every blocks and items are stored in `minecraft:items`.
 * `sprite`: every sprites are stored as their own path like `minecraft:default/amethyst_ore`.
 
-### Nexo
+### Nexo (LACK OF INFORMATION)
 _I wasn't able to reach about Nexo's sprite store method, please made an issue on Github or contact me with minejango2@gmail.com for these informations_
 
 ### CraftEngine
