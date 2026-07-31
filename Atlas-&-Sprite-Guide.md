@@ -15,12 +15,15 @@ To put it simply, [`atlas`](https://minecraft.wiki/w/Atlas) is the category of s
 ### Custom Item
 Each Custom item plugin has a slightly different method for saving sprites.
 
-
+----
 ## internal item resolves
 _(check [BlockResolver.java](https://github.com/minejango2/ChatItemSprite/blob/main/src/main/java/minej/minejango2/chatitemsprite/renderer/BlockResolver.java) for raw/recent update)_
 Some items sprites are not simple; Some of them are using other block's sprite (like carpet), or using multiple sprites (like crafting table) etc. So ChatItemSprite internally define their display sprites.
 
-### "material name + `_top`"
+
+
+### "material + `_top`"
+final string: `"<sprite:atlas:material_top>"`
 * (Normal, Stripped) Logs (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak), (Normal, Stripped) Nether Stems (crimson, warped)
 * `anvil`
 * `barrel`
@@ -41,6 +44,7 @@ Some items sprites are not simple; Some of them are using other block's sprite (
 * `sticky_piston`
 
 ### "material name + `_side`"
+final string: `"<sprite:atlas:material_side>"`
 * Nyliums (crimson, warped)
 * `ancient_debris`
 * `basalt`
@@ -65,6 +69,7 @@ Some items sprites are not simple; Some of them are using other block's sprite (
 * `target`
 
 ### "material name + `_front`"
+final string: `"<sprite:atlas:material_front>"`
 * `bee_nest`
 * `beehive`
 * `blast_furnace`
@@ -78,17 +83,20 @@ Some items sprites are not simple; Some of them are using other block's sprite (
 * `sunflower`
 
 ### "material name + `_back`"
+final string: `"<sprite:atlas:material_back>"`
 * Command Blocks (impulse, chain, repeat)
 
 ### "material name + `_plant`"
+final string: `"<sprite:atlas:material_plant>"`
 * `azalea`
 * Nether vines (crimson, warped)
 
-### using other block's sprite
+### using other item's sprite
 * Carpets - Wools
 * * Moss Carpets - Moss Blocks
 * Glass Panes - Glasses
 * (Normal, Stripped) Woods, Hyphaes - (Normal, Stripped) Logs, Stems
+* `debug_stick` - `stick`
 * `snow_block` - `snow` (they are different block)
 
 ### block that using `minecraft:items` atlas' sprites
@@ -150,6 +158,8 @@ Some items sprites are not simple; Some of them are using other block's sprite (
 | -------- | ------ |
 | `calibrated_sculk_sensor` | `"<sprite:blocks:block/calibrated_sculk_sensor_input_side>"` |
 | `chiseled_bookshelf` | `"<sprite:blocks:block/chiseled_bookshelf_empty>"` |
+| `clock` | `"<sprite:items:clock_00>"` |
+| `compass` | `"<sprite:items:compass_16>"` |
 | `conduit` | `"<sprite:blocks:entity/conduit/break_particle>"` |
 | `crafter` | `"<sprite:blocks:block/crafter_north>"` |
 | `decorated_pot` | `"<sprite:decorated_pot:entity/decorated_pot/decorated_pot_side>"` |
