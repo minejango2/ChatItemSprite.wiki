@@ -60,6 +60,6 @@ For custom items, you need to define the sprite for each custom item.
 
 Your Item not displaying in chat? See Guides for all detailed informations.
 
-➡️ [[Atlas & Sprite Guide]] (work in progress)
+➡️ [[Atlas & Sprite Guide]]
 
 ➡️ [[Configuration Guide]]
