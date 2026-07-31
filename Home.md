@@ -15,7 +15,7 @@ ChatItemSprite displays the correct item sprite in Minecraft chat, including sup
 - [**Paper** (from PaperMC)](https://papermc.io/)
 - Minecraft 26.2
 - Java 25
-- **No plugins required !**
+- **No plugins required!**
 
 ### Recommended
 - LuckPerms: for chat format (not item, whole line)
@@ -37,10 +37,10 @@ For custom items, you need to define the sprite for each custom item.
 
 ---
 
-## Sprite and Configuration
+## Techical Guides
 
-Your Item not displaying in chat? See Guides for all detailed informations.
+Your Item not displaying in chat? Having trouble with adding a sprite? See Guides for all detailed informations of ChatItemSprite.
 
-➡️ [[Atlas & Sprite Guide]]
-
+➡️ [[Atlas & Sprite Guide]]<br>
+➡️ [[Command & Permission Guide]]<br>
 ➡️ [[Configuration Guide]]
