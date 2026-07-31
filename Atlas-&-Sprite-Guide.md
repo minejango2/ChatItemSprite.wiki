@@ -63,7 +63,6 @@ Generated string: `"<sprite:atlas:path/material_top>"`
 * `rose_bush`
 * `scaffolding`
 * `small_dripleaf`
-* `sticky_piston`
 
 ### "material name + `_side`"
 Generated string: `"<sprite:atlas:path/material_side>"`
