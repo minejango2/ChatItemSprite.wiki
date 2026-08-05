@@ -6,7 +6,7 @@
 | `luckperms-formatting` | Toggles LuckPerms chat. | - | boolean | `false` |
 | `chat-format` | Chat format with LuckPerms prefix. | LuckPerms prefix with [legacy formatting code](https://minecraft.wiki/w/Formatting_codes) still works like LuckPerms, but this plugin will never support legacy formatting code in messages. don't confused with `text-format` | string | `false` |
 | `replace-all` | Replace all "[item]" tags in chat | if false, only the first "[item]" text will be replaced | boolean | `"{prefix} {player}: {message}"` |
-| `amount-tag-format` | `<cis_amount_tag>` format | refer to the `text-format` below | string | " x<cis_amount_number>" |
+| `amount-tag-format` | `<cis_amount_tag>` format | refer to the `text-format` below | string | `" x<cis_amount_number>"` |
 | `define-sprites` | Vanilla item sprite definitions | If vanilla, use this for unsupported items like shield, banner. If you are using custom item plugins, you have to define custom sprites(texture path) at here. detail described in [[Atlas & Sprite Guide]] | List\<String> | _examples are written by default, you can delete and add default values on there freely._ |
 ---
 ### `compatibility`
