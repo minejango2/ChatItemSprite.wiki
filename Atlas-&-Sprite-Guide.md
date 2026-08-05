@@ -13,7 +13,6 @@ To put it simply, [`atlas`](https://minecraft.wiki/w/Atlas) is the category of s
 ### `<head64>`
 ChatItemSprite has their own custom MiniMessage tag, `<head64>`. This tag will display the head that based with base64. You can use this tag at `define-sprites`. For example, if you want to add a sprite for trapped chest, you can simply add: `"trapped_chest": <head64:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjc1YmNmZjJlNzRkZWVkMzdhMzE5YTFmNDA0ZTcwZDA2YTVmMzYwY2FjZWU5OWM3MTM0NmYzODU2MGNiZDcyYSJ9fX0=>` (example head from [minecraft-heads.com](https://minecraft-heads.com/custom-heads/head/106305-trapped-chest))
 
-
 ### Custom Items
 Custom items added by plugins are **not** detected as distinct item from vanilla ones, so ChatItemSprite has to process these items manually. Currently, ChatItemSprite supports four custom item plugins. (ItemsAdder, Oraxen, Nexo, CraftEngine)
 
@@ -47,13 +46,16 @@ All of this internal automatic mappings are **overridden by `define-sprites`**.
 ### "material + `_top`"
 Generated string: `"<sprite:atlas:path/material_top>"`
 * (Normal, Stripped) Logs (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak), (Normal, Stripped) Nether Stems (crimson, warped)
+* Froglights (Ochre, Pearlescent, Verdant) _(3.1.0 upcoming)_
 * `anvil`
 * `barrel`
 * `big_dripleaf`
+* `bone_block` _(3.1.0 upcoming)_
 * `cartography_table`
 * `chipped_anvil`
 * `damaged_anvil`
 * `daylight_detector`
+* `dried_kelp_block` _(3.1.0 upcoming)_
 * `glass`
 * `honey_block`
 * `jigsaw`
@@ -69,13 +71,17 @@ Generated string: `"<sprite:atlas:path/material_side>"`
 * Nyliums (crimson, warped)
 * `ancient_debris`
 * `basalt`
+* `cactus` _(3.1.0 upcoming)_
 * `composter`
 * `dirt_path`
 * `enchanting_table`
 * `end_portal_frame`
 * `flowering_azalea`
 * `grass_block`
+* `hay_block` _(3.1.0 upcoming)_
 * `lodestone`
+* `mangrove_roots` _(3.1.0 upcoming)_
+* `muddy_mangrove_roots` _(3.1.0 upcoming)_
 * `mycelium`
 * `piston`
 * `podzol`
@@ -88,6 +94,7 @@ Generated string: `"<sprite:atlas:path/material_side>"`
 * `sculk_shrieker`
 * `stonecutter`
 * `target`
+* `tnt` _(3.1.0 upcoming)_
 
 ### "material name + `_front`"
 Generated string: `"<sprite:atlas:path/material_front>"`
@@ -95,6 +102,8 @@ Generated string: `"<sprite:atlas:path/material_front>"`
 * `beehive`
 * `blast_furnace`
 * `crafting_table`
+* `dispenser` _(3.1.0 upcoming)_
+* `dropper` _(3.1.0 upcoming)_
 * `fletching_table`
 * `furnace`
 * `loom`
