@@ -45,17 +45,17 @@ All of this internal automatic mappings are **overridden by `define-sprites`**.
 
 ### "material + `_top`"
 Generated string: `"<sprite:atlas:path/material_top>"`
-* (Normal, Stripped) Logs (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak), (Normal, Stripped) Nether Stems (crimson, warped)
-* Froglights (Ochre, Pearlescent, Verdant) _(3.1.0 upcoming)_
+* (Normal, Stripped) Logs, (Normal, Stripped) Nether Stems
+* Froglights (Ochre, Pearlescent, Verdant)
 * `anvil`
 * `barrel`
 * `big_dripleaf`
-* `bone_block` _(3.1.0 upcoming)_
+* `bone_block`
 * `cartography_table`
 * `chipped_anvil`
 * `damaged_anvil`
 * `daylight_detector`
-* `dried_kelp_block` _(3.1.0 upcoming)_
+* `dried_kelp_block`
 * `glass`
 * `honey_block`
 * `jigsaw`
@@ -68,20 +68,20 @@ Generated string: `"<sprite:atlas:path/material_top>"`
 
 ### "material name + `_side`"
 Generated string: `"<sprite:atlas:path/material_side>"`
-* Nyliums (crimson, warped)
+* Nyliums
 * `ancient_debris`
 * `basalt`
-* `cactus` _(3.1.0 upcoming)_
+* `cactus`
 * `composter`
 * `dirt_path`
 * `enchanting_table`
 * `end_portal_frame`
 * `flowering_azalea`
 * `grass_block`
-* `hay_block` _(3.1.0 upcoming)_
+* `hay_block`
 * `lodestone`
-* `mangrove_roots` _(3.1.0 upcoming)_
-* `muddy_mangrove_roots` _(3.1.0 upcoming)_
+* `mangrove_roots`
+* `muddy_mangrove_roots`
 * `mycelium`
 * `piston`
 * `podzol`
@@ -94,7 +94,7 @@ Generated string: `"<sprite:atlas:path/material_side>"`
 * `sculk_shrieker`
 * `stonecutter`
 * `target`
-* `tnt` _(3.1.0 upcoming)_
+* `tnt`
 
 ### "material name + `_front`"
 Generated string: `"<sprite:atlas:path/material_front>"`
@@ -102,8 +102,8 @@ Generated string: `"<sprite:atlas:path/material_front>"`
 * `beehive`
 * `blast_furnace`
 * `crafting_table`
-* `dispenser` _(3.1.0 upcoming)_
-* `dropper` _(3.1.0 upcoming)_
+* `dispenser`
+* `dropper`
 * `fletching_table`
 * `furnace`
 * `loom`
@@ -119,7 +119,7 @@ Generated string: `"<sprite:atlas:path/material_back>"`
 ### "material name + `_plant`"
 Generated string: `"<sprite:atlas:path/material_plant>"`
 * `azalea`
-* Nether vines (crimson, warped)
+* Nether vines
 
 ### Using other item's sprite
 * Carpets - Wools
@@ -131,8 +131,9 @@ Generated string: `"<sprite:atlas:path/material_plant>"`
 
 ### Blocks that use `minecraft:items` atlas' sprites
 Generated string: `"<sprite:items:item/material>"`
-* Doors (iron, oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak, crimson, warped)
-* Signs, Hanging Signs (iron, oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak, crimson, warped)
+* Doors
+* Signs, Hanging Signs
+* Carpets
 * `bamboo`
 * `barrier`
 * `bell`
@@ -166,7 +167,7 @@ Generated string: `"<sprite:items:item/material>"`
 * `wheat`
 * `wildflowers`
 
-### Addiing Colors
+### Adding Colors
 Generated string: `"<color:#hex><sprite:atlas:path/material>"`
 | material | color | note |
 | -------- | ----- | ---- |
