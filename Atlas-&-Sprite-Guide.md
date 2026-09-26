@@ -44,7 +44,7 @@ Some items sprites are not simple; Some of them are use another block's sprite (
 All of this internal automatic mappings are **overridden by `define-sprites`**.
 
 ### "material + `_top`"
-Generated string: `"<sprite:atlas:path/material_top>"`
+Generated string: `"<sprite:[atlas]:[path]/[material]_top>"`
 * (Normal, Stripped) Logs, (Normal, Stripped) Nether Stems
 * Froglights (Ochre, Pearlescent, Verdant)
 * `anvil`
@@ -67,7 +67,7 @@ Generated string: `"<sprite:atlas:path/material_top>"`
 * `small_dripleaf`
 
 ### "material name + `_side`"
-Generated string: `"<sprite:atlas:path/material_side>"`
+Generated string: `<sprite:[atlas]:[path]/[material]_side>"`
 * Nyliums
 * `ancient_debris`
 * `basalt`
@@ -97,7 +97,7 @@ Generated string: `"<sprite:atlas:path/material_side>"`
 * `tnt`
 
 ### "material name + `_front`"
-Generated string: `"<sprite:atlas:path/material_front>"`
+Generated string: `"<sprite:[atlas]:[path]/[material]_front>"`
 * `bee_nest`
 * `beehive`
 * `blast_furnace`
@@ -113,13 +113,18 @@ Generated string: `"<sprite:atlas:path/material_front>"`
 * `sunflower`
 
 ### "material name + `_back`"
-Generated string: `"<sprite:atlas:path/material_back>"`
+Generated string: `"<sprite:[atlas]:[path]/[material]_back>"`
 * Command Blocks (impulse, chain, repeat)
 
 ### "material name + `_plant`"
-Generated string: `"<sprite:atlas:path/material_plant>"`
+Generated string: `"<sprite:[atlas]:[path]/[material]_plant>"`
 * `azalea`
 * Nether vines
+
+### "material name + `_particle`"
+Generated string: `"<sprite:[atlas]:[path]/[material]_particle>"`
+* `shelf_mushroom`
+* `straw_bed`
 
 ### Using other item's sprite
 * Carpets - Wools
@@ -168,7 +173,7 @@ Generated string: `"<sprite:items:item/material>"`
 * `wildflowers`
 
 ### Adding Colors
-Generated string: `"<color:#hex><sprite:atlas:path/material>"`
+Generated string: `"<color:#[hex]><sprite:atlas:path/material>"`
 | material | color | note |
 | -------- | ----- | ---- |
 | `acacia_leaves` | `#48b518` | - |
@@ -187,7 +192,7 @@ Generated string: `"<color:#hex><sprite:atlas:path/material>"`
 | `vine` | `#48b518` | - |
 
 ### Mob heads
-`zombie_head` - `"<head:entity/zombie/zombie>"`
+* `zombie_head` - `"<head:entity/zombie/zombie>"`
 
 ### other custom defines
 | material | string |
@@ -209,3 +214,6 @@ Generated string: `"<color:#hex><sprite:atlas:path/material>"`
 | `suspicious_sand` | `"<sprite:blocks:block/suspicious_sand_0>"` |
 | `trial_spawner` | `"<sprite:blocks:block/trial_spawner_side_inactive>"` |
 | `vault` | `"<sprite:blocks:block/vault_front_off>"` |
+
+### different by version
+* Bed: they were "block entities" before `26.2`. So ChatItemSprite use `<head:entity/bed/[colorname]>` in 26.1, `<sprite:blocks:block/[colorname]_bed_head_up>` in 26.2+
